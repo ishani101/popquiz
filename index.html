@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="purple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PopQuiz! · MCQ Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Icon set: use with <svg class="i"><use href="#i-name"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8L7 4Z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.7-2.6-6-4.3-8.7-.5 2-1.5 3.3-2.7 3.8C12.5 7 11 4.3 8.5 2.5 8.8 6 5 9 5 14.8 5 19 8 22 12 22Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7V5ZM18 5v14"/></symbol>
+      <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" class="fill"/></symbol>
+      <symbol id="i-plus-time" viewBox="0 0 24 24"><circle cx="11" cy="13" r="7.5"/><path d="M11 10v3l2 2M19 3v5M16.5 5.5h5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6m0-6-5 6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9 17h6"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="phone">
+  <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="PopQuiz home">
+      <span class="brand-icon"><svg class="i"><use href="#i-bulb"/></svg></span>
+      PopQuiz!
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" aria-label="Sound on" title="Sound">
+        <svg class="i"><use href="#i-sound"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Dark mode" title="Theme">
+        <svg class="i"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ START SCREEN ============ -->
+    <section class="screen active" id="startScreen" aria-labelledby="startTitle">
+      <div class="card start-card">
+                <h1 id="startTitle">Ready for a<br /><span class="hl">quick quiz?</span></h1>
+        <p class="lead">Pick a topic and answer before the ring runs out. Faster answers earn bonus points.</p>
+
+        <label class="field">
+          <span>Your name</span>
+          <input id="playerName" maxlength="20" placeholder="e.g. Isha" autocomplete="off" />
+        </label>
+
+        <p class="group-label">Category</p>
+        <div class="choice-grid" id="categoryGroup" role="radiogroup" aria-label="Category"></div>
+
+        <div class="row-2">
+          <div>
+            <p class="group-label">Difficulty</p>
+            <div class="seg" id="levelGroup" role="radiogroup" aria-label="Difficulty">
+              <button class="seg-btn" data-value="easy" role="radio">Easy<small>20s</small></button>
+              <button class="seg-btn on" data-value="medium" role="radio">Medium<small>15s</small></button>
+              <button class="seg-btn" data-value="hard" role="radio">Hard<small>10s</small></button>
+            </div>
+          </div>
+          <div>
+            <p class="group-label">Questions</p>
+            <div class="seg" id="countGroup" role="radiogroup" aria-label="Number of questions">
+              <button class="seg-btn" data-value="5" role="radio">5</button>
+              <button class="seg-btn on" data-value="10" role="radio">10</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-big" id="startBtn">
+          <svg class="i"><use href="#i-play"/></svg> Start quiz
+        </button>
+        <p class="hint"><svg class="i"><use href="#i-keyboard"/></svg> Tip: press <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>Enter</kbd> for next.</p>
+        <p class="best" id="bestLine"></p>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ SCREEN ============ -->
+    <section class="screen" id="quizScreen" aria-label="Quiz">
+      <div class="hud">
+        <div class="chip" id="qCounter"><svg class="i"><use href="#i-list"/></svg> <span>1 / 10</span></div>
+        <div class="chip chip-score"><svg class="i"><use href="#i-star"/></svg> <span id="scoreVal">0</span></div>
+        <div class="chip chip-streak" id="streakChip"><svg class="i"><use href="#i-flame"/></svg> <span id="streakVal">0</span></div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+      <div class="card quiz-card" id="quizCard">
+        <p class="q-cat" id="qCat"></p>
+        <h2 class="question" id="questionText"></h2>
+
+        <div class="timer" id="timer" aria-live="off">
+          <svg viewBox="0 0 100 100" class="timer-svg">
+            <circle cx="50" cy="50" r="44" class="track"/>
+            <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#e8304a"/></linearGradient></defs>
+            <circle cx="50" cy="50" r="44" class="bar" id="timerBar"/>
+          </svg>
+          <div class="timer-num"><b id="timeLeft">0:15</b></div>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="quiz-foot">
+          <div class="lifelines" aria-label="Lifelines">
+            <button class="life-btn" id="fiftyBtn" title="Remove two wrong answers">
+              <svg class="i"><use href="#i-half"/></svg><span>50:50</span>
+            </button>
+            <button class="life-btn" id="timeBtn" title="Add 10 seconds">
+              <svg class="i"><use href="#i-plus-time"/></svg><span>+10s</span>
+            </button>
+            <button class="life-btn" id="skipBtn" title="Skip this question">
+              <svg class="i"><use href="#i-skip"/></svg><span>Skip</span>
+            </button>
+          </div>
+          <button class="btn btn-primary" id="nextBtn" disabled>
+            Next <svg class="i"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
+      <div class="card result-card">
+        <div class="result-top">
+          <div class="ring" id="resultRing" style="--p:0">
+            <div><b id="percentVal">0%</b><small>correct</small></div>
+          </div>
+          <div>
+            <div class="badge" id="rankBadge"><svg class="i"><use href="#i-trophy"/></svg> <span>Quiz Master</span></div>
+            <h2 id="resultTitle">Well played!</h2>
+            <p class="lead" id="resultMsg"></p>
+            <p class="new-best" id="newBest" hidden><svg class="i"><use href="#i-star"/></svg> New best score!</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat s-score"><svg class="i"><use href="#i-star"/></svg><b id="stScore">0</b><span>Score</span></div>
+          <div class="stat s-right"><svg class="i"><use href="#i-check"/></svg><b id="stRight">0</b><span>Correct</span></div>
+          <div class="stat s-wrong"><svg class="i"><use href="#i-x"/></svg><b id="stWrong">0</b><span>Wrong</span></div>
+          <div class="stat s-skip"><svg class="i"><use href="#i-skip"/></svg><b id="stSkip">0</b><span>Skipped / timed out</span></div>
+          <div class="stat s-time"><svg class="i"><use href="#i-clock"/></svg><b id="stAvg">0s</b><span>Avg. time</span></div>
+          <div class="stat s-streak"><svg class="i"><use href="#i-flame"/></svg><b id="stStreak">0</b><span>Best streak</span></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" id="retryBtn"><svg class="i"><use href="#i-redo"/></svg> Play again</button>
+          <button class="btn btn-ghost" id="homeBtn"><svg class="i"><use href="#i-home"/></svg> New quiz</button>
+          <button class="btn btn-ghost" id="shareBtn"><svg class="i"><use href="#i-share"/></svg> Copy result</button>
+        </div>
+
+        <details class="review" open>
+          <summary><svg class="i"><use href="#i-target"/></svg> Review answers</summary>
+          <ol id="reviewList"></ol>
+        </details>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
